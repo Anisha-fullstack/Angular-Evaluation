@@ -1,0 +1,23 @@
+<div class="home-container">
+  <mat-card class="home-card">
+    <h2>Welcome, {{ fullName }}</h2>
+    <p><strong>Email:</strong> {{ email }}</p>
+    <p><strong>Role:</strong> {{ role }}</p>
+
+    <div class="button-row">
+      <button mat-raised-button color="primary" (click)="callAdmin()" [disabled]="role !== 'Admin' || loadingAdmin">
+        <ng-container *ngIf="!loadingAdmin">Admin</ng-container>
+        <mat-spinner *ngIf="loadingAdmin" diameter="20"></mat-spinner>
+      </button>
+
+      <button mat-raised-button color="accent" (click)="callClient()" [disabled]="role !== 'Client' || loadingClient">
+        <ng-container *ngIf="!loadingClient">Client</ng-container>
+        <mat-spinner *ngIf="loadingClient" diameter="20"></mat-spinner>
+      </button>
+    </div>
+
+    <button mat-stroked-button color="warn" class="logout-btn" (click)="logout()">
+      Logout
+    </button>
+  </mat-card>
+</div>

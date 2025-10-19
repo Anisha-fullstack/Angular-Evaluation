@@ -1,0 +1,31 @@
+<div class="profile-container" >
+  <aside class="profile-sidebar">
+    <img class="avatar" [src]="user?.avatar || 'assets/user.png'" alt="Avatar">
+    <h2>{{ user?.fullname }}</h2>
+    <p class="role">{{ user?.userRole }}</p>
+  </aside>
+
+  <section class="profile-main">
+    <h3>Account Information</h3>
+    <div class="info-row">
+      <span>Email:</span>
+      <span>{{ user?.email }}</span>
+    </div>
+    <div class="info-row">
+      <span>Username:</span>
+      <span>{{ user?.fullname || 'N/A' }}</span>
+    </div>
+    <div class="info-row">
+      <span>Role:</span>
+      <span>{{ user?.role || 'N/A' }}</span>
+    </div>
+   
+
+    <div class="actions">
+      <button mat-stroked-button color="accent" (click)="goBack()">Back</button>
+      <button mat-raised-button color="warn" (click)="logout()">Logout</button>
+    </div>
+  </section>
+</div>
+
+

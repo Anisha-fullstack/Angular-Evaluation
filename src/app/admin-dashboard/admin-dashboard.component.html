@@ -1,0 +1,21 @@
+<div class="dashboard-wrapper">
+  <header class="dashboard-header">
+    <div class="header-left">
+      <button mat-icon-button color="primary" (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h1>Admin Panel</h1>
+    </div>
+
+    <div class="header-right">
+      <button mat-stroked-button color="primary" (click)="goToProfile()">
+        <mat-icon>account_circle</mat-icon>
+        Profile
+      </button>
+      <button mat-raised-button color="warn" (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        Logout
+      </button>
+    </div>
+  </header>
+</div>

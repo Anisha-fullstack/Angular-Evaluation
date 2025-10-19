@@ -1,0 +1,25 @@
+.forbidden-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffebee, #ffcdd2);
+}
+
+.forbidden-card {
+  width: 400px;
+  padding: 30px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  background: #fff;
+}
+
+h2 {
+  color: #d32f2f;
+  margin-bottom: 10px;
+}
+
+p {
+  margin-bottom: 20px;
+}

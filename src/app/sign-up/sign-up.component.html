@@ -1,0 +1,65 @@
+<div class="signup-container">
+  <mat-card class="signup-card">
+    <h2 class="title">Create Account</h2>
+
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Full Name</mat-label>
+        <input matInput formControlName="fullName" />
+        <mat-error *ngIf=" controls.fullName.touched &&  controls.fullName.errors?.['required']">
+          Full name is required
+        </mat-error>
+        <mat-error *ngIf=" controls.fullName.errors?.['minlength']">
+          Must be at least 3 characters
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" />
+        <mat-error *ngIf=" controls.email.touched &&  controls.email.errors?.['required']">
+          Email is required
+        </mat-error>
+        <mat-error *ngIf=" controls.email.errors?.['email']">
+          Enter a valid email address
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input matInput type="password" formControlName="password" />
+        <mat-error *ngIf=" controls.password.touched &&  controls.password.errors?.['required']">
+          Password is required
+        </mat-error>
+        <mat-error *ngIf=" controls.password.errors?.['minlength']">
+          Minimum 6 characters required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>User Role</mat-label>
+        <mat-select formControlName="userRole">
+          <mat-option *ngFor="let role of roles" [value]="role">{{ role }}</mat-option>
+        </mat-select>
+        <mat-error *ngIf=" controls.userRole.touched &&  controls.userRole.errors?.['required']">
+          Please select a role
+        </mat-error>
+      </mat-form-field>
+
+      <button
+        mat-raised-button
+        color="primary"
+        class="full-width"
+        [disabled]="signupForm.invalid || loading"
+      >
+        <ng-container *ngIf="!loading">Sign Up</ng-container>
+        <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+      </button>
+    </form>
+
+    <p class="signin-link">
+      Already have an account?
+      <a routerLink="/sign-in">Sign In</a>
+    </p>
+  </mat-card>
+</div>
